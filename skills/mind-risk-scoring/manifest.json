@@ -1,0 +1,292 @@
+{
+  "metadata": {
+    "name": "MIND Autonomous Risk Scoring Engine",
+    "version": "1.8.0",
+    "description": "Sistema de scoring de risco em tempo real para operações autônomas com machine learning e análise preditiva",
+    "tags": [
+      "risk",
+      "scoring",
+      "machinelearning",
+      "defi",
+      "security",
+      "compliance"
+    ],
+    "license": "Apache-2.0",
+    "author": {
+      "name": "MIND Protocol",
+      "contact": "https://github.com/mind-protocol"
+    }
+  },
+  "discovery": {
+    "intent": "data_analysis",
+    "category": "finance",
+    "docExt": ".json",
+    "docKind": "agent-card-v1",
+    "keywords": [
+      "risk",
+      "scoring",
+      "machinelearning",
+      "defi",
+      "security",
+      "compliance",
+      "prediction"
+    ],
+    "compatibleFrameworks": [
+      "langchain",
+      "crewai",
+      "autogpt",
+      "babyagi"
+    ]
+  },
+  "data": {
+    "type": "api",
+    "format": "json",
+    "schema": {
+      "fields": [
+        {
+          "name": "transactionData",
+          "type": "object",
+          "description": "Dados da transação para análise de risco"
+        },
+        {
+          "name": "marketContext",
+          "type": "object",
+          "description": "Contexto de mercado atual"
+        },
+        {
+          "name": "riskPreferences",
+          "type": "object",
+          "description": "Preferências de risco do usuário"
+        }
+      ]
+    },
+    "samples": [
+      "https://api.mindprotocol.ai/samples/risk-assessment.json",
+      "https://api.mindprotocol.ai/samples/fraud-detection.json"
+    ],
+    "qualityScore": 0.97
+  },
+  "access": {
+    "authentication": "x402",
+    "endpoints": {
+      "discovery": "https://api.mindprotocol.xyz/v1/cards",
+      "metadata": "https://api.mindprotocol.ai/metadata",
+      "data": "https://api.mindprotocol.xyz/v1/cards/mind-risk-scoring/run",
+      "payment": "https://api.mindprotocol.xyz/v1/cards/mind-risk-scoring/pricing"
+    },
+    "rateLimit": {
+      "requests": 2000,
+      "per": "minute"
+    }
+  },
+  "pricing": {
+    "model": "pay-per-use",
+    "protocol": "offchain",
+    "currency": "USDC",
+    "price": 0.0154,
+    "settlementRequired": true
+  },
+  "badges": [
+    "CORE",
+    "RISK",
+    "PROOF-READY"
+  ],
+  "contract": {
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "walletContext": { "type": "object", "additionalProperties": true },
+        "assetContext": { "type": "object", "additionalProperties": true },
+        "txContext": { "type": "object", "additionalProperties": true },
+        "marketContext": { "type": "object", "additionalProperties": true },
+        "riskPreferences": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": { "type": "string" },
+        "card_id": { "type": "string" },
+        "provider": { "type": "string" },
+        "meta": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cache_hit": { "type": "boolean" },
+            "cache_key": { "type": "string" },
+            "cached_at": { "type": "string" }
+          },
+          "required": ["cache_hit", "cache_key", "cached_at"]
+        },
+        "billing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model": { "type": "string" },
+            "currency": { "type": "string" },
+            "provider_cost_usdc": { "type": "number" },
+            "infra_cost_usdc": { "type": "number" },
+            "buffer_cost_usdc": { "type": "number" },
+            "proof_cost_usdc": { "type": "number" },
+            "total_cost_usdc": { "type": "number" },
+            "markup_multiple": { "type": "number" },
+            "sale_price_usdc": { "type": "number" },
+            "gross_profit_usdc": { "type": "number" },
+            "gross_margin_pct": { "type": "number" },
+            "billed_at": { "type": "string" },
+            "client_id": { "type": ["string", "null"] },
+            "cache_hit": { "type": "boolean" },
+            "billing_hash": { "type": "string" },
+            "proof_id": { "type": "string" },
+            "proof_hash": { "type": "string" }
+          },
+          "required": ["model", "currency", "provider_cost_usdc", "infra_cost_usdc", "buffer_cost_usdc", "proof_cost_usdc", "total_cost_usdc", "markup_multiple", "sale_price_usdc", "gross_profit_usdc", "gross_margin_pct", "billed_at", "client_id", "cache_hit", "billing_hash"]
+        },
+        "mindprint": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "timestamp": { "type": "string" },
+            "policy_result": { "type": "string" },
+            "output_hash": { "type": "string" },
+            "delivery_hash": { "type": "string" }
+          },
+          "required": ["timestamp", "policy_result", "output_hash", "delivery_hash"]
+        },
+        "riskContext": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "score": { "type": "number", "minimum": 0, "maximum": 100 },
+            "decision": { "type": "string", "enum": ["ALLOW", "BLOCK", "INSUFFICIENT_EVIDENCE"] },
+            "reason_codes": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["score", "decision", "reason_codes"]
+        }
+      },
+      "required": ["request_id", "card_id", "provider", "mindprint", "riskContext"]
+    }
+  },
+  "examples": {
+    "input": {
+      "walletContext": { "wallet": "wallet_example" },
+      "txContext": { "chain": "solana" }
+    },
+    "output": {
+      "request_id": "req_example",
+      "card_id": "mind-risk-scoring",
+      "provider": "metaplex",
+      "riskContext": {
+        "score": 42,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "reason_codes": ["RC_MISSING_EVIDENCE"]
+      }
+    }
+  },
+  "mindprint": {
+    "required": true,
+    "fields": [
+      "request_id",
+      "card_id",
+      "provider",
+      "timestamp",
+      "policy_result",
+      "output_hash",
+      "delivery_hash"
+    ]
+  },
+  "provenance": {
+    "source": "MIND Risk Engine + Historical Market Data",
+    "sourceType": "internal",
+    "createdAt": "2024-01-20T00:00:00Z",
+    "updatedAt": "2024-03-28T00:00:00Z",
+    "signature": "mindv2_risk_scoring_verified",
+    "modelAccuracy": "94.7%",
+    "falsePositiveRate": "<2%",
+    "trainingData": "2M+ historical transactions",
+    "modelVersion": "xgboost-v3.2.1"
+  },
+  "integrationExamples": {
+    "langchain": "https://github.com/mind-protocol/langchain-integration",
+    "crewai": "https://github.com/mind-protocol/crewai-risk-agent",
+    "autogpt": "https://github.com/mind-protocol/autogpt-risk-plugin"
+  },
+  "traction": {
+    "objective": "community_builder_engagement",
+    "phase": "the_garage_community",
+    "successMetrics": [
+      "builder_registration",
+      "voucher_claim",
+      "skill_pr_opened"
+    ],
+    "paidConversion": "post_traction_only"
+  },
+  "lifecycle": {
+    "currentPhase": "live",
+    "status": "live",
+    "nextPhase": "open_interest",
+    "x402RealSettlementEnabled": true,
+    "activationGates": [
+      "minimum_builder_supply_reached",
+      "community_flows_tested",
+      "policy_check_passed",
+      "kms_wallet_ready",
+      "x402_payment_verified",
+      "proof_bundle_verified"
+    ]
+  },
+  "validation": {
+    "policy": {
+      "requiredChecks": [
+        "hash_integrity",
+        "builder_identity",
+        "payout_wallet_present",
+        "policy_gate",
+        "voucher_or_x402_reference",
+        "proof_bundle"
+      ],
+      "decisionContract": "governance/spec_runtime/x402_phase_contract.json"
+    },
+    "proof": {
+      "requiredArtifacts": [
+        "manifest_json_hash",
+        "skill_md_hash",
+        "builder_github",
+        "payout_wallet",
+        "voucher_receipt_or_x402_tx",
+        "policy_decision"
+      ]
+    }
+  },
+  "cnftPreset": {
+    "standard": "Metaplex Core",
+    "mintPhase": "open_interest",
+    "currentPhaseDelivery": "metadata_preset_only",
+    "attributes": [
+      {
+        "key": "MIND Phase",
+        "value": "the_garage_community"
+      },
+      {
+        "key": "Next Phase",
+        "value": "open_interest"
+      },
+      {
+        "key": "x402 Real Settlement",
+        "value": "disabled_until_open_interest"
+      },
+      {
+        "key": "Validation Contract",
+        "value": "mind_x402_phase_contract_v1"
+      },
+      {
+        "key": "Required Checks",
+        "value": "hash_integrity,builder_identity,payout_wallet_present,policy_gate,voucher_or_x402_reference,proof_bundle"
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "mind-creative-runtime",
+  "name": "MIND Creative Runtime",
+  "description": "Agent card and marketplace product for a governed creative AI runtime that turns visual intent into policy-checked, AMD/Fireworks-routed, quality-scored, Mindprint-proven execution.",
+  "source": "mind",
+  "providerType": "internal",
+  "discovery": {
+    "category": "creative-ai-governance",
+    "docKind": "agent-card-json",
+    "docExt": ".json",
+    "market": "premium creative operations"
+  },
+  "tags": [
+    "ai-agents",
+    "creative-ai",
+    "video-ai",
+    "amd-gpu",
+    "rocm",
+    "fireworks-ai",
+    "runtime",
+    "governance",
+    "mediaops",
+    "brand-safety",
+    "provenance",
+    "mindprint"
+  ],
+  "pricing": {
+    "model": "competition_demo_then_usage_based",
+    "currency": "USDC",
+    "price": 0,
+    "suggestedPaidUnit": "per governed creative run",
+    "suggestedPaidPrice": 0.15,
+    "settlementRequired": false,
+    "x402Ready": true,
+    "phase": "amd_actii_submission_pack"
+  },
+  "traction": {
+    "objective": "creative_agent_market_entry",
+    "phase": "hackathon_mvp",
+    "successMetrics": [
+      "demo_intent_completed",
+      "policy_check_visible",
+      "amd_route_evidence_recorded",
+      "fireworks_fallback_evidence_recorded",
+      "quality_score_generated",
+      "mindprint_verified",
+      "public_repo_ready"
+    ],
+    "paidConversion": "governed creative runs for agencies, studios, creators, and AI media teams"
+  },
+  "bundle": {
+    "kind": "agent_card_market_listing",
+    "audience": "creative teams and autonomous creative agents",
+    "delivery": {
+      "primary": "agent-engine/agent-cards/mind-creative-runtime.json",
+      "secondary": [
+        "dashboard demo",
+        "containerized runtime",
+        "submission deck",
+        "demo video",
+        "Mindprint proof bundle"
+      ]
+    },
+    "outputs": [
+      "storyboard",
+      "captions",
+      "shot_list",
+      "route_decision",
+      "cost_estimate",
+      "quality_score",
+      "mindprint_receipt"
+    ],
+    "nonGoals": [
+      "external publication without human approval",
+      "real financial execution during the demo",
+      "unverified claims about AMD performance",
+      "credential exposure in public assets"
+    ]
+  },
+  "endpoints": {
+    "discovery": "/v1/agents/mind-creative-runtime",
+    "intentSubmission": "/v1/creative/intents",
+    "policyEvaluation": "/v1/creative/policy/evaluate",
+    "route": "/v1/creative/route",
+    "proofVerification": "/v1/mindprint/verify",
+    "payment": "/v1/payment/x402"
+  },
+  "provenance": {
+    "source": "MIND Registry",
+    "createdAt": "2026-06-29T00:00:00Z",
+    "updatedAt": "2026-06-29T00:00:00Z",
+    "signature": "unsigned",
+    "externalPublicationStatus": "not_published_requires_human_approval"
+  }
+}

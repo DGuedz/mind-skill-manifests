@@ -1,0 +1,287 @@
+{
+  "metadata": {
+    "name": "MIND Market Intelligence API",
+    "version": "1.5.0",
+    "description": "Inteligência de mercado em tempo real com dados de 5.400+ projetos Solana e pesquisa Colosseum Copilot",
+    "tags": [
+      "market",
+      "intelligence",
+      "research",
+      "solana",
+      "data",
+      "analytics"
+    ],
+    "license": "Apache-2.0",
+    "author": {
+      "name": "MIND Protocol",
+      "contact": "https://github.com/mind-protocol"
+    }
+  },
+  "discovery": {
+    "intent": "data_analysis",
+    "category": "finance",
+    "docExt": ".json",
+    "docKind": "agent-card-v1",
+    "keywords": [
+      "market",
+      "research",
+      "intelligence",
+      "solana",
+      "defi",
+      "analytics",
+      "colosseum"
+    ],
+    "compatibleFrameworks": [
+      "langchain",
+      "crewai",
+      "autogpt",
+      "babyagi"
+    ]
+  },
+  "data": {
+    "type": "api",
+    "format": "json",
+    "schema": {
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "description": "Consulta de pesquisa de mercado"
+        },
+        {
+          "name": "filters",
+          "type": "object",
+          "description": "Filtros para refinar a pesquisa"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "Número máximo de resultados"
+        }
+      ]
+    },
+    "samples": [
+      "https://api.mindprotocol.ai/samples/market-research.json",
+      "https://api.mindprotocol.ai/samples/competitive-analysis.json"
+    ],
+    "qualityScore": 0.95
+  },
+  "access": {
+    "authentication": "x402",
+    "endpoints": {
+      "discovery": "https://api.mindprotocol.xyz/v1/cards",
+      "metadata": "https://api.mindprotocol.ai/metadata",
+      "data": "https://api.mindprotocol.xyz/v1/cards/mind-market-intelligence/run",
+      "payment": "https://api.mindprotocol.xyz/v1/cards/mind-market-intelligence/pricing"
+    },
+    "rateLimit": {
+      "requests": 500,
+      "per": "minute"
+    }
+  },
+  "pricing": {
+    "model": "pay-per-use",
+    "protocol": "offchain",
+    "currency": "USDC",
+    "price": 0.012,
+    "settlementRequired": true
+  },
+  "badges": [
+    "CORE",
+    "MARKET-INTEL",
+    "PROOF-READY"
+  ],
+  "contract": {
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "query": { "type": "string", "minLength": 1 },
+        "filters": { "type": "object", "additionalProperties": true },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 50 }
+      },
+      "required": ["query"]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": { "type": "string" },
+        "card_id": { "type": "string" },
+        "provider": { "type": "string" },
+        "meta": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cache_hit": { "type": "boolean" },
+            "cache_key": { "type": "string" },
+            "cached_at": { "type": "string" }
+          },
+          "required": ["cache_hit", "cache_key", "cached_at"]
+        },
+        "billing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model": { "type": "string" },
+            "currency": { "type": "string" },
+            "provider_cost_usdc": { "type": "number" },
+            "infra_cost_usdc": { "type": "number" },
+            "buffer_cost_usdc": { "type": "number" },
+            "proof_cost_usdc": { "type": "number" },
+            "total_cost_usdc": { "type": "number" },
+            "markup_multiple": { "type": "number" },
+            "sale_price_usdc": { "type": "number" },
+            "gross_profit_usdc": { "type": "number" },
+            "gross_margin_pct": { "type": "number" },
+            "billed_at": { "type": "string" },
+            "client_id": { "type": ["string", "null"] },
+            "cache_hit": { "type": "boolean" },
+            "billing_hash": { "type": "string" },
+            "proof_id": { "type": "string" },
+            "proof_hash": { "type": "string" }
+          },
+          "required": ["model", "currency", "provider_cost_usdc", "infra_cost_usdc", "buffer_cost_usdc", "proof_cost_usdc", "total_cost_usdc", "markup_multiple", "sale_price_usdc", "gross_profit_usdc", "gross_margin_pct", "billed_at", "client_id", "cache_hit", "billing_hash"]
+        },
+        "mindprint": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "timestamp": { "type": "string" },
+            "policy_result": { "type": "string" },
+            "output_hash": { "type": "string" },
+            "delivery_hash": { "type": "string" }
+          },
+          "required": ["timestamp", "policy_result", "output_hash", "delivery_hash"]
+        },
+        "marketContext": { "type": "object", "additionalProperties": true }
+      },
+      "required": ["request_id", "card_id", "provider", "mindprint", "marketContext"]
+    }
+  },
+  "examples": {
+    "input": {
+      "query": "top Solana DeFi protocols by TVL change last 7d",
+      "limit": 10
+    },
+    "output": {
+      "request_id": "req_example",
+      "card_id": "mind-market-intelligence",
+      "provider": "covalent",
+      "marketContext": {
+        "summary": "example"
+      }
+    }
+  },
+  "mindprint": {
+    "required": true,
+    "fields": [
+      "request_id",
+      "card_id",
+      "provider",
+      "timestamp",
+      "policy_result",
+      "output_hash",
+      "delivery_hash"
+    ]
+  },
+  "provenance": {
+    "source": "Ecosystem Intel — Colosseum Copilot + Solana builder registry",
+    "sourceType": "indexer_api",
+    "connectorVersion": "1.0.0",
+    "connectorFile": "services/market-context-service/src/skills/skill_ecosystem_intel.ts",
+    "license": "Apache-2.0",
+    "resaleClass": "aggregated_public_signal",
+    "cacheTtlSeconds": 900,
+    "stalePolicySeconds": 1800,
+    "snapshotDate": "pull-on-demand",
+    "coverage": "Solana builder ecosystem signals — protocols, launches, governance, DEX events",
+    "updateFrequency": "on-demand via POST /v1/market/signals/update",
+    "dataFreshness": "up to 15 minutes",
+    "createdAt": "2026-06-11T00:00:00Z",
+    "updatedAt": "2026-06-22T00:00:00Z",
+    "signature": "mindv2_market_intel_verified",
+    "proofRequirement": {
+      "required": true,
+      "fields": ["output_hash", "delivery_hash", "billing_hash", "policy_result", "content_hash"],
+      "snapshotHashAlgorithm": "sha256(canonicalize({intent, signals}))",
+      "auditableEvidence": ["query", "fetched_count", "accepted_count", "persisted_count", "intent_id"]
+    }
+  },
+  "traction": {
+    "objective": "community_builder_engagement",
+    "phase": "the_garage_community",
+    "successMetrics": [
+      "builder_registration",
+      "voucher_claim",
+      "skill_pr_opened"
+    ],
+    "paidConversion": "post_traction_only"
+  },
+  "lifecycle": {
+    "currentPhase": "live",
+    "status": "live",
+    "nextPhase": "open_interest",
+    "x402RealSettlementEnabled": true,
+    "activationGates": [
+      "minimum_builder_supply_reached",
+      "community_flows_tested",
+      "policy_check_passed",
+      "kms_wallet_ready",
+      "x402_payment_verified",
+      "proof_bundle_verified"
+    ]
+  },
+  "validation": {
+    "policy": {
+      "requiredChecks": [
+        "hash_integrity",
+        "builder_identity",
+        "payout_wallet_present",
+        "policy_gate",
+        "voucher_or_x402_reference",
+        "proof_bundle"
+      ],
+      "decisionContract": "governance/spec_runtime/x402_phase_contract.json"
+    },
+    "proof": {
+      "requiredArtifacts": [
+        "manifest_json_hash",
+        "skill_md_hash",
+        "builder_github",
+        "payout_wallet",
+        "voucher_receipt_or_x402_tx",
+        "policy_decision"
+      ]
+    }
+  },
+  "cnftPreset": {
+    "standard": "Metaplex Core",
+    "mintPhase": "open_interest",
+    "currentPhaseDelivery": "metadata_preset_only",
+    "attributes": [
+      {
+        "key": "MIND Phase",
+        "value": "the_garage_community"
+      },
+      {
+        "key": "Next Phase",
+        "value": "open_interest"
+      },
+      {
+        "key": "x402 Real Settlement",
+        "value": "disabled_until_open_interest"
+      },
+      {
+        "key": "Validation Contract",
+        "value": "mind_x402_phase_contract_v1"
+      },
+      {
+        "key": "Required Checks",
+        "value": "hash_integrity,builder_identity,payout_wallet_present,policy_gate,voucher_or_x402_reference,proof_bundle"
+      }
+    ]
+  }
+}
